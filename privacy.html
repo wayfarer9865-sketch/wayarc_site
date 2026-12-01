@@ -7,52 +7,61 @@
   <style>
 
     :root {
-      --bg: #070a14;
-      --bg-elevated: #0e1424;
-      --surface: rgba(255, 255, 255, 0.045);
-      --surface-hover: rgba(255, 255, 255, 0.075);
-      --border: rgba(255, 255, 255, 0.10);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #f5f7fb;
-      --muted: #94a3b8;
-      --blue: #247af5;
-      --indigo: #575cf5;
-      --violet: #8f4deb;
-      --emerald: #2ec785;
-      --amber: #ff8f2e;
-      --cyan: #24c2e0;
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --bg-card: #f5f5f7;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-subtle: rgba(0, 0, 0, 0.05);
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --subtle: #86868b;
+      --apple-blue: #0071e3;
+      --apple-blue-hover: #0077ed;
+      --route-flight: #247af5;
+      --route-train: #e67e22;
+      --route-car: #1ea86b;
+      --route-ferry: #0ea5c6;
+      --route-violet: #7c3aed;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
     body {
-      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(36, 122, 245, 0.20), transparent 65%),
-                  radial-gradient(ellipse 60% 40% at 80% 10%, rgba(143, 77, 235, 0.12), transparent 60%),
-                  var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
     a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
 
+    /* Apple.com translucent light sticky nav */
     .nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      background: rgba(7, 10, 20, 0.74);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -61,24 +70,31 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 700;
       font-size: 16px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      color: var(--ink);
     }
-    .brand-mark {
+    .brand-icon {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--blue), var(--indigo), var(--violet));
+      border-radius: 7px;
+      overflow: hidden;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 16px rgba(36, 122, 245, 0.35);
+      background: var(--ink);
+      flex-shrink: 0;
+    }
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
     .nav-links a {
@@ -90,86 +106,78 @@
       transition: color 0.15s ease, background 0.15s ease;
     }
     .nav-links a:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.045);
     }
     .nav-links a.active {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.11);
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.065);
+      font-weight: 600;
     }
 
     main { flex: 1; }
 
     .container {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 24px;
     }
     .prose-container {
-      max-width: 760px;
+      max-width: 740px;
       margin: 0 auto;
       padding: 64px 24px 96px;
     }
 
+    /* Apple-style buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
-      font-size: 14.5px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 500;
       letter-spacing: -0.01em;
-      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
     }
-    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.985); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--indigo), var(--violet));
+      background: var(--apple-blue);
       color: #ffffff;
-      box-shadow: 0 10px 30px rgba(36, 122, 245, 0.35);
     }
-    .btn-glass {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
+    .btn-primary:hover { background: var(--apple-blue-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--apple-blue);
+      border: 1px solid rgba(0, 113, 227, 0.35);
     }
-    .btn-glass:hover { background: var(--surface-hover); }
-
-    .glass-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .btn-secondary:hover {
+      background: rgba(0, 113, 227, 0.06);
+      border-color: var(--apple-blue);
     }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
+      display: inline-block;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #93c5fd;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(36, 122, 245, 0.14);
-      border: 1px solid rgba(56, 148, 255, 0.28);
-      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+      color: var(--apple-blue);
+      margin-bottom: 12px;
     }
 
+    /* Footer */
     footer {
+      background: var(--bg-soft);
       border-top: 1px solid var(--border);
-      margin-top: 64px;
-      padding: 28px 24px;
+      margin-top: 72px;
+      padding: 32px 24px;
       color: var(--muted);
       font-size: 13px;
     }
     .footer-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -179,11 +187,12 @@
     }
     .footer-links {
       display: flex;
-      gap: 18px;
+      gap: 20px;
       flex-wrap: wrap;
     }
-    .footer-links a:hover { color: var(--text); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
+    /* Legal & Support editorial typography */
     .page-header {
       margin-bottom: 36px;
       padding-bottom: 24px;
@@ -191,53 +200,52 @@
     }
     .page-header h1 {
       font-size: clamp(32px, 5vw, 44px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
       margin-bottom: 10px;
+      color: var(--ink);
     }
     .page-header p {
       color: var(--muted);
       font-size: 16px;
     }
-    .draft-notice {
-      background: rgba(255, 143, 46, 0.10);
-      border: 1px solid rgba(255, 143, 46, 0.30);
-      color: #fed7aa;
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 13.5px;
-      margin-bottom: 30px;
-    }
     .legal-section {
-      margin-bottom: 30px;
+      margin-bottom: 32px;
     }
     .legal-section h2 {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       margin-bottom: 10px;
-      color: var(--text);
+      color: var(--ink);
+    }
+    .legal-section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 18px 0 8px;
+      color: var(--ink);
     }
     .legal-section p, .legal-section li {
-      color: #cbd5e1;
-      font-size: 15px;
-      line-height: 1.72;
+      color: #424245;
+      font-size: 15.5px;
+      line-height: 1.7;
       margin-bottom: 10px;
     }
     .legal-section ul {
-      padding-left: 20px;
+      padding-left: 22px;
       margin-bottom: 12px;
     }
     .legal-section a {
-      color: #60a5fa;
+      color: var(--apple-blue);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
     @media (max-width: 640px) {
-      .nav-inner { padding: 12px 16px; }
+      .nav-inner { padding: 11px 16px; }
       .nav-links a { padding: 5px 9px; font-size: 13px; }
+      .container { padding: 0 18px; }
       .prose-container { padding: 44px 18px 72px; }
     }
 
@@ -247,11 +255,14 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <span class="brand-icon">
+          <img src="assets/wayarc-icon.webp" alt="Wayarc" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <span style="display:none;line-height:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M4 17C7.5 9.5 11.5 13 14.5 8.5C16.5 5.5 18.5 6.5 20 4.5" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
   <circle cx="4" cy="17" r="2.2" fill="white"/>
   <circle cx="20" cy="4.5" r="2.4" fill="white"/>
 </svg></span>
+        </span>
         <span>Wayarc</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -266,53 +277,140 @@
   <main class="prose-container">
     <div class="page-header">
       <div class="eyebrow">Legal</div>
-      <h1>Privacy Policy</h1>
-      <p>Effective Date: December 1, 2026 · Last Updated: December 1, 2026</p>
-    </div>
-
-    <div class="draft-notice">
-      <strong>Draft Placeholder Notice:</strong> Replace or customize the sections below with your finalized privacy policy text and contact email before public launch.
+      <h1>Privacy Policy for Wayarc</h1>
+      <p>Last Updated: December 1, 2026</p>
     </div>
 
     <section class="legal-section">
-      <h2>1. Overview</h2>
-      <p>Wayarc (“we,” “our,” or “us”) respects your privacy. This Privacy Policy explains how Wayarc handles information when you use our iOS, iPadOS, and macOS applications.</p>
+      <h2>1. Introduction</h2>
+      <p>David Korbel, the creator of Wayarc (formerly developed under the working name Wayfarer) (“we,” “us,” or “our”), operates the Wayarc iOS, iPadOS, and macOS applications (the “App”).</p>
+      <p>Wayarc is designed to be private by default. You do not need to create an account to use the App, your travel photos and journeys are processed on your device and synced through your personal Apple iCloud container, and we do not use third-party advertising SDKs or track you across other apps and websites.</p>
+      <p>By using the App, you agree to the collection and use of information in accordance with this Privacy Policy. Your use of the App is also governed by our <a href="eula.html">End User License Agreement (EULA)</a>.</p>
     </section>
 
     <section class="legal-section">
-      <h2>2. Photos, Locations &amp; On-Device Processing</h2>
-      <p>When you import photos into Wayarc to build a travel journey, photo files, GPS coordinates, and timestamps are processed locally on your device. We do not upload your personal photos or private itineraries to external Wayarc servers.</p>
+      <h2>2. Information We Process</h2>
+
+      <h3>A. Photos, EXIF Metadata &amp; On-Device Processing</h3>
+      <ul>
+        <li><strong>Photo Import &amp; Journey Building:</strong> When you select photos to create or edit a journey, Wayarc reads image files and embedded EXIF metadata—specifically GPS coordinates, capture timestamps, altitude, and movement speed (when present)—strictly <strong>on your device</strong> to group destinations, order your timeline, and infer likely transport modes (flight, train, car, ferry, sailboat, bicycle, or walk).</li>
+        <li><strong>Video Export &amp; Save to Photos:</strong> Travel map videos and Reels are rendered entirely on your device. If you tap “Save to Photos,” Wayarc requests write-only Photos Library permission solely to save your rendered MP4 file to your Camera Roll.</li>
+        <li><strong>No External Photo Uploads:</strong> We never upload your personal photos, photo filenames, captions, or private trip albums to external Wayarc servers.</li>
+      </ul>
+
+      <h3>B. Apple iCloud Drive Synchronization</h3>
+      <p>If iCloud Drive is enabled on your Apple devices, Wayarc stores your journey files and imported trip photos inside your personal Apple iCloud container so your trips stay in sync across iPhone, iPad, and Mac. This data is stored and encrypted by Apple under Apple’s Privacy Policy; we do not have direct access to your private iCloud container.</p>
+
+      <h3>C. Map, Geocoding &amp; Routing Requests (Apple Maps)</h3>
+      <p>To display 3D maps, search for places, convert photo GPS coordinates or tapped map pins into city and country names (reverse geocoding), and calculate realistic road, rail, or ferry routes, the App sends geographic coordinates and search queries directly from your device to Apple Maps (MapKit). We do not continuously track your background location.</p>
+
+      <h3>D. Purchases, Subscriptions &amp; Creator Promo Codes</h3>
+      <ul>
+        <li><strong>Subscription &amp; Entitlement Verification:</strong> When you purchase a Wayarc Pro subscription (Monthly or Annual), start a free trial, or buy Wayarc Pro Lifetime, we process anonymous subscription identifiers (RevenueCat App User ID, Apple Transaction ID, product ID, entitlement status, and expiration date) via RevenueCat to unlock Pro features across your devices.</li>
+        <li><strong>Creator Promo Codes:</strong> If you voluntarily enter a creator referral or promotional code in the App, we send the code and your anonymous app identifier to our Supabase backend and RevenueCat to validate the offer, unlock discounted pricing, and calculate anonymous creator affiliate payouts.</li>
+        <li><strong>No Payment Card Data:</strong> All payments are processed securely and directly by Apple through the App Store. We never see, collect, or store your payment card numbers or billing address.</li>
+      </ul>
+
+      <h3>E. Optional Opt-In Anonymous Route Telemetry &amp; Issue Reports</h3>
+      <ul>
+        <li><strong>Strict Opt-In:</strong> Wayarc asks for your explicit consent before collecting any route-quality telemetry. You can enable or disable this at any time in the App’s Settings.</li>
+        <li><strong>What Is Sent (When Opted In):</strong> An anonymous random installation identifier, aggregate journey counts (number of stops, total distance, export settings), anonymized leg metrics (rounded distances, inferred vs. user-corrected transport modes, editing actions), and any route issue report you explicitly submit.</li>
+        <li><strong>What Is Never Sent:</strong> We never include your photos, personal names, email address, or private trip notes in telemetry events.</li>
+      </ul>
+
+      <h3>F. Customer Support Communications</h3>
+      <p>If you email us for support at <a href="mailto:wayfarer9865@gmail.com">wayfarer9865@gmail.com</a>, we process your email address and the contents of your message solely to respond to and resolve your inquiry.</p>
     </section>
 
     <section class="legal-section">
-      <h2>3. iCloud Sync</h2>
-      <p>If you enable iCloud Drive on your Apple devices, Wayarc stores your journey files and imported trip photos in your personal Apple iCloud container so they sync across your iPhone, iPad, and Mac. This data is governed by Apple’s iCloud privacy and security policies.</p>
+      <h2>3. No Advertising Tracking or Data Sales</h2>
+      <p>Wayarc does <strong>not</strong> include third-party advertising SDKs, does <strong>not</strong> access Apple’s Identifier for Advertisers (IDFA), does <strong>not</strong> track you across apps or websites owned by other companies, and does <strong>not</strong> sell or share your personal data for cross-context behavioral advertising.</p>
     </section>
 
     <section class="legal-section">
-      <h2>4. Purchases &amp; Subscriptions</h2>
-      <p>In-App Purchases and auto-renewable subscriptions are processed by Apple through the App Store. We use RevenueCat to verify anonymous subscription entitlements and manage promotional offers. We never see or store your payment card details.</p>
+      <h2>4. How We Use Your Information (Legal Bases under GDPR)</h2>
+      <p>We process limited technical data under the following legal bases:</p>
+      <ul>
+        <li><strong>Performance of a Contract (Art. 6(1)(b) GDPR):</strong> Validating Apple In-App Purchases, unlocking Wayarc Pro entitlements across your devices, validating creator promo codes you enter, and syncing your journeys through your Apple iCloud Drive.</li>
+        <li><strong>Consent (Art. 6(1)(a) GDPR):</strong> Accessing your Photos Library via iOS/macOS system permission prompts and collecting optional anonymous route-quality telemetry when you explicitly opt in.</li>
+        <li><strong>Legitimate Interests (Art. 6(1)(f) GDPR):</strong> Preventing promo-code abuse, maintaining app security, and responding to bug reports or support emails you send us.</li>
+      </ul>
     </section>
 
     <section class="legal-section">
-      <h2>5. Optional Anonymous Diagnostics &amp; Route Telemetry</h2>
-      <p>With your explicit opt-in consent inside the app, Wayarc may collect anonymized route-quality metrics (such as transport mode corrections and aggregate leg distances) to improve route accuracy. No photos, personal names, or raw personal albums are included, and you can disable this at any time in Settings.</p>
+      <h2>5. Third-Party Service Providers (Data Processors)</h2>
+      <p>We share minimal necessary technical data only with trusted service providers operating under data protection obligations:</p>
+      <ul>
+        <li><strong>Apple Inc. (USA):</strong> Provides Apple Maps (MapKit), Apple iCloud Drive private sync, Photos framework, and App Store In-App Purchases. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a></li>
+        <li><strong>RevenueCat, Inc. (USA):</strong> Manages subscription infrastructure, validates Apple App Store receipts, and tracks anonymous subscription entitlements. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a></li>
+        <li><strong>Supabase, Inc. (USA / EU Cloud Infrastructure):</strong> Hosts our database and Edge Functions for creator promo code validation, anonymous affiliate attribution webhooks, and optional opt-in anonymous route telemetry / route issue reports. <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase Privacy Policy</a></li>
+      </ul>
     </section>
 
     <section class="legal-section">
-      <h2>6. Contact Us</h2>
-      <p>If you have questions about this Privacy Policy or your data, contact us at <a href="mailto:support@wayarc.app">support@wayarc.app</a> or visit our <a href="support.html">Support page</a>.</p>
+      <h2>6. Data Retention &amp; Deletion</h2>
+      <ul>
+        <li><strong>Local &amp; iCloud Data:</strong> Your journeys and photos remain strictly on your device and in your personal Apple iCloud Drive until you delete them in Wayarc or via your Apple iCloud Storage settings.</li>
+        <li><strong>Subscription &amp; Affiliate Records:</strong> Anonymous transaction and creator-attribution records in RevenueCat and Supabase are retained as needed for active entitlement verification, accounting, and legal/tax compliance.</li>
+        <li><strong>Optional Telemetry Logs:</strong> Anonymized route telemetry records contain no personal identifiers and are retained to improve route and transport-mode accuracy; you may disable future collection at any time in Settings.</li>
+        <li><strong>Support Emails:</strong> Retained only as long as needed to resolve your request and maintain basic support history, and deleted upon request.</li>
+      </ul>
+    </section>
+
+    <section class="legal-section">
+      <h2>7. Your Rights (GDPR &amp; EEA/UK Users)</h2>
+      <p>Under the General Data Protection Regulation (GDPR), users in the European Economic Area (EEA) and the United Kingdom have the following rights:</p>
+      <ul>
+        <li><strong>Right to Access (Art. 15):</strong> Request information about any personal data we hold about you.</li>
+        <li><strong>Right to Rectification (Art. 16):</strong> Request correction of inaccurate personal data.</li>
+        <li><strong>Right to Erasure (Art. 17):</strong> Delete your local/iCloud trips anytime inside the App, or email us to delete any support correspondence or anonymous promo records associated with your request.</li>
+        <li><strong>Right to Data Portability (Art. 20):</strong> Request your data in a structured, commonly used format.</li>
+        <li><strong>Right to Withdraw Consent (Art. 7(3)):</strong> Revoke Photos access anytime in <strong>Settings → Privacy &amp; Security → Photos → Wayarc</strong>, and toggle off anonymous route telemetry anytime inside Wayarc Settings.</li>
+        <li><strong>Right to Lodge a Complaint:</strong> You may lodge a complaint with a supervisory authority, including the Czech Office for Personal Data Protection (Úřad pro ochranu osobních údajů — ÚOOÚ, <a href="https://uoou.gov.cz" target="_blank" rel="noopener">https://uoou.gov.cz</a>) or your local authority.</li>
+      </ul>
+    </section>
+
+    <section class="legal-section">
+      <h2>8. US State Privacy Rights (CCPA/CPRA &amp; Others)</h2>
+      <p>Residents of applicable U.S. states (including California, Colorado, Connecticut, and Virginia) have the right to know, access, correct, and delete personal information, and the right to non-discrimination for exercising these rights. Wayarc does <strong>not</strong> sell your personal information and does <strong>not</strong> share your personal information for cross-context behavioral advertising. To exercise any privacy right, email <a href="mailto:wayfarer9865@gmail.com">wayfarer9865@gmail.com</a>.</p>
+    </section>
+
+    <section class="legal-section">
+      <h2>9. Children’s Privacy</h2>
+      <p>Wayarc is not directed to children under the age of 16, and we do not knowingly collect personal data from children under 16. If you believe a child under 16 has provided us with personal data (for example via support email), please contact us and we will delete it promptly.</p>
+    </section>
+
+    <section class="legal-section">
+      <h2>10. International Data Transfers</h2>
+      <p>Limited technical data processed by our service providers (Apple, RevenueCat, and Supabase) may be transferred to and processed in the United States or other jurisdictions outside your country of residence. Where applicable for EEA/UK transfers, these providers rely on appropriate legal safeguards including the European Commission’s Standard Contractual Clauses (SCCs) and the EU-U.S. Data Privacy Framework (DPF).</p>
+    </section>
+
+    <section class="legal-section">
+      <h2>11. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect new features or legal requirements. We will post any updates at <a href="https://wayfarer9865-sketch.github.io/wayarc_site/privacy.html">https://wayfarer9865-sketch.github.io/wayarc_site/privacy.html</a> and update the “Last Updated” date at the top of this page.</p>
+    </section>
+
+    <section class="legal-section">
+      <h2>12. Contact Us &amp; Data Controller</h2>
+      <p>For purposes of the GDPR and applicable data protection laws, the Data Controller is:</p>
+      <ul>
+        <li><strong>Data Controller:</strong> David Korbel</li>
+        <li><strong>Email:</strong> <a href="mailto:wayfarer9865@gmail.com">wayfarer9865@gmail.com</a></li>
+        <li><strong>Support Page:</strong> <a href="support.html">https://wayfarer9865-sketch.github.io/wayarc_site/support.html</a></li>
+        <li><strong>Address:</strong> Fritzova 894, Trutnov 54101, Czech Republic</li>
+      </ul>
     </section>
   </main>
 
   <footer>
     <div class="footer-inner">
-      <div>© 2026 Wayarc. Designed for iPhone, iPad &amp; Mac.</div>
+      <div>© 2026 David Korbel · Wayarc. Made for iPhone, iPad &amp; Mac.</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
+        <a href="index.html">Overview</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="eula.html">Terms (EULA)</a>
+        <a href="mailto:wayfarer9865@gmail.com">wayfarer9865@gmail.com</a>
       </div>
     </div>
   </footer>

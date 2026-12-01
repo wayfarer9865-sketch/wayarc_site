@@ -7,52 +7,61 @@
   <style>
 
     :root {
-      --bg: #070a14;
-      --bg-elevated: #0e1424;
-      --surface: rgba(255, 255, 255, 0.045);
-      --surface-hover: rgba(255, 255, 255, 0.075);
-      --border: rgba(255, 255, 255, 0.10);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #f5f7fb;
-      --muted: #94a3b8;
-      --blue: #247af5;
-      --indigo: #575cf5;
-      --violet: #8f4deb;
-      --emerald: #2ec785;
-      --amber: #ff8f2e;
-      --cyan: #24c2e0;
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --bg-card: #f5f5f7;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-subtle: rgba(0, 0, 0, 0.05);
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --subtle: #86868b;
+      --apple-blue: #0071e3;
+      --apple-blue-hover: #0077ed;
+      --route-flight: #247af5;
+      --route-train: #e67e22;
+      --route-car: #1ea86b;
+      --route-ferry: #0ea5c6;
+      --route-violet: #7c3aed;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
     body {
-      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(36, 122, 245, 0.20), transparent 65%),
-                  radial-gradient(ellipse 60% 40% at 80% 10%, rgba(143, 77, 235, 0.12), transparent 60%),
-                  var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
     a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
 
+    /* Apple.com translucent light sticky nav */
     .nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      background: rgba(7, 10, 20, 0.74);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -61,24 +70,31 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 700;
       font-size: 16px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      color: var(--ink);
     }
-    .brand-mark {
+    .brand-icon {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--blue), var(--indigo), var(--violet));
+      border-radius: 7px;
+      overflow: hidden;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 16px rgba(36, 122, 245, 0.35);
+      background: var(--ink);
+      flex-shrink: 0;
+    }
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
     .nav-links a {
@@ -90,86 +106,78 @@
       transition: color 0.15s ease, background 0.15s ease;
     }
     .nav-links a:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.045);
     }
     .nav-links a.active {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.11);
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.065);
+      font-weight: 600;
     }
 
     main { flex: 1; }
 
     .container {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 24px;
     }
     .prose-container {
-      max-width: 760px;
+      max-width: 740px;
       margin: 0 auto;
       padding: 64px 24px 96px;
     }
 
+    /* Apple-style buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
-      font-size: 14.5px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 500;
       letter-spacing: -0.01em;
-      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
     }
-    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.985); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--indigo), var(--violet));
+      background: var(--apple-blue);
       color: #ffffff;
-      box-shadow: 0 10px 30px rgba(36, 122, 245, 0.35);
     }
-    .btn-glass {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
+    .btn-primary:hover { background: var(--apple-blue-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--apple-blue);
+      border: 1px solid rgba(0, 113, 227, 0.35);
     }
-    .btn-glass:hover { background: var(--surface-hover); }
-
-    .glass-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .btn-secondary:hover {
+      background: rgba(0, 113, 227, 0.06);
+      border-color: var(--apple-blue);
     }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
+      display: inline-block;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #93c5fd;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(36, 122, 245, 0.14);
-      border: 1px solid rgba(56, 148, 255, 0.28);
-      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+      color: var(--apple-blue);
+      margin-bottom: 12px;
     }
 
+    /* Footer */
     footer {
+      background: var(--bg-soft);
       border-top: 1px solid var(--border);
-      margin-top: 64px;
-      padding: 28px 24px;
+      margin-top: 72px;
+      padding: 32px 24px;
       color: var(--muted);
       font-size: 13px;
     }
     .footer-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -179,11 +187,12 @@
     }
     .footer-links {
       display: flex;
-      gap: 18px;
+      gap: 20px;
       flex-wrap: wrap;
     }
-    .footer-links a:hover { color: var(--text); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
+    /* Legal & Support editorial typography */
     .page-header {
       margin-bottom: 36px;
       padding-bottom: 24px;
@@ -191,53 +200,52 @@
     }
     .page-header h1 {
       font-size: clamp(32px, 5vw, 44px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
       margin-bottom: 10px;
+      color: var(--ink);
     }
     .page-header p {
       color: var(--muted);
       font-size: 16px;
     }
-    .draft-notice {
-      background: rgba(255, 143, 46, 0.10);
-      border: 1px solid rgba(255, 143, 46, 0.30);
-      color: #fed7aa;
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 13.5px;
-      margin-bottom: 30px;
-    }
     .legal-section {
-      margin-bottom: 30px;
+      margin-bottom: 32px;
     }
     .legal-section h2 {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       margin-bottom: 10px;
-      color: var(--text);
+      color: var(--ink);
+    }
+    .legal-section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 18px 0 8px;
+      color: var(--ink);
     }
     .legal-section p, .legal-section li {
-      color: #cbd5e1;
-      font-size: 15px;
-      line-height: 1.72;
+      color: #424245;
+      font-size: 15.5px;
+      line-height: 1.7;
       margin-bottom: 10px;
     }
     .legal-section ul {
-      padding-left: 20px;
+      padding-left: 22px;
       margin-bottom: 12px;
     }
     .legal-section a {
-      color: #60a5fa;
+      color: var(--apple-blue);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
     @media (max-width: 640px) {
-      .nav-inner { padding: 12px 16px; }
+      .nav-inner { padding: 11px 16px; }
       .nav-links a { padding: 5px 9px; font-size: 13px; }
+      .container { padding: 0 18px; }
       .prose-container { padding: 44px 18px 72px; }
     }
 
@@ -247,9 +255,11 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 18px;
+      padding: 26px 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
       margin-bottom: 40px;
-      background: linear-gradient(135deg, rgba(36, 122, 245, 0.14), rgba(143, 77, 235, 0.12));
-      border: 1px solid rgba(147, 197, 253, 0.24);
     }
     .faq-list {
       display: flex;
@@ -257,19 +267,21 @@
       gap: 12px;
     }
     details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
-      transition: background 0.15s ease;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      transition: border-color 0.15s ease;
     }
     details[open] {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
+      background: #ffffff;
+      border-color: var(--border);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
     }
     summary {
       font-size: 15.5px;
       font-weight: 600;
+      color: var(--ink);
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -280,16 +292,22 @@
     summary::-webkit-details-marker { display: none; }
     summary::after {
       content: "+";
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 400;
       color: var(--muted);
+      line-height: 1;
     }
     details[open] summary::after { content: "−"; }
     details p {
       margin-top: 12px;
       font-size: 14.5px;
-      color: #cbd5e1;
+      color: #424245;
       line-height: 1.65;
+    }
+    details a {
+      color: var(--apple-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
   </style>
 </head>
@@ -297,11 +315,14 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <span class="brand-icon">
+          <img src="assets/wayarc-icon.webp" alt="Wayarc" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <span style="display:none;line-height:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M4 17C7.5 9.5 11.5 13 14.5 8.5C16.5 5.5 18.5 6.5 20 4.5" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
   <circle cx="4" cy="17" r="2.2" fill="white"/>
   <circle cx="20" cy="4.5" r="2.4" fill="white"/>
 </svg></span>
+        </span>
         <span>Wayarc</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -317,24 +338,23 @@
     <div class="page-header">
       <div class="eyebrow">Help Center</div>
       <h1>Wayarc Support</h1>
-      <p>Questions about journeys, video exports, iCloud sync, or Wayarc Pro? We’re happy to help.</p>
+      <p>Questions about journeys, video exports, iCloud sync, or Wayarc Pro? Reach out anytime.</p>
     </div>
 
-    <div class="glass-card contact-card">
+    <div class="contact-card">
       <div>
-        <h2 style="font-size:18px;margin-bottom:4px;">Contact Support</h2>
-        <p style="font-size:14px;color:var(--muted);">We typically reply within 24–48 hours. Include your device model and iOS/macOS version if reporting a bug.</p>
+        <h2 style="font-size:18px;font-weight:700;margin-bottom:4px;letter-spacing:-0.015em;">Email Support</h2>
+        <p style="font-size:14.5px;color:var(--muted);">We typically reply within 24–48 hours. Include your device model and iOS/macOS version if reporting a bug.</p>
       </div>
-      <!-- Replace support@wayarc.app with your real support email -->
-      <a href="mailto:support@wayarc.app?subject=Wayarc%20Support" class="btn btn-primary">support@wayarc.app</a>
+      <a href="mailto:wayfarer9865@gmail.com?subject=Wayarc%20Support" class="btn btn-primary">wayfarer9865@gmail.com</a>
     </div>
 
-    <h2 style="font-size:20px;font-weight:700;margin-bottom:16px;letter-spacing:-0.015em;">Frequently Asked Questions</h2>
+    <h2 style="font-size:21px;font-weight:700;margin-bottom:16px;letter-spacing:-0.02em;">Frequently Asked Questions</h2>
 
     <div class="faq-list">
       <details open>
         <summary>Why didn’t some of my photos appear on the map automatically?</summary>
-        <p>Wayarc uses GPS coordinates stored in your photo metadata to place stops automatically. Photos received over messaging apps or taken with Camera Location disabled don’t include GPS data — you can place them manually by selecting any photo in the unplaced tray and tapping an existing stop or anywhere on the map.</p>
+        <p>Wayarc uses GPS coordinates stored in your photo metadata to place stops automatically. Photos received via messaging apps or taken with Camera Location disabled don’t include GPS data — you can place them manually by selecting any photo in the unplaced tray and tapping an existing stop or anywhere on the map.</p>
       </details>
 
       <details>
@@ -344,29 +364,30 @@
 
       <details>
         <summary>How do I manage or cancel a subscription?</summary>
-        <p>All subscriptions are billed and managed through Apple. Open <strong>Settings → [Your Name] → Subscriptions</strong> on iPhone/iPad, or visit <a href="https://apps.apple.com/account/subscriptions" style="color:#60a5fa;">Apple Account Subscriptions</a>.</p>
+        <p>All subscriptions are billed and managed directly through Apple. Open <strong>Settings → [Your Name] → Subscriptions</strong> on iPhone or iPad, or visit <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple Account Subscriptions</a>.</p>
       </details>
 
       <details>
-        <summary>How does iCloud sync work between iPhone and Mac?</summary>
-        <p>Make sure iCloud Drive is enabled for Wayarc in your device’s iCloud settings and that you’re signed into the same Apple Account on both devices. Trips and photos sync automatically in the background.</p>
+        <summary>How does iCloud sync work between iPhone, iPad, and Mac?</summary>
+        <p>Ensure iCloud Drive is enabled for Wayarc in your device’s iCloud settings and that you’re signed into the same Apple Account on each device. Your trips, routes, and photos sync automatically in the background.</p>
       </details>
 
       <details>
         <summary>Can I save exported map videos directly to my Photos app?</summary>
-        <p>Yes. After rendering in Video Export Studio, tap <strong>Save to Photos</strong> and allow Photos access when prompted, or use the Share sheet to send your MP4 straight to Instagram Reels, TikTok, or AirDrop.</p>
+        <p>Yes. After rendering in Video Export Studio, tap <strong>Save to Photos</strong> and allow Photos access when prompted, or use the Share sheet to send your MP4 directly to Instagram Reels, TikTok, or AirDrop.</p>
       </details>
     </div>
   </main>
 
   <footer>
     <div class="footer-inner">
-      <div>© 2026 Wayarc. Designed for iPhone, iPad &amp; Mac.</div>
+      <div>© 2026 David Korbel · Wayarc. Made for iPhone, iPad &amp; Mac.</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
+        <a href="index.html">Overview</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="eula.html">Terms (EULA)</a>
+        <a href="mailto:wayfarer9865@gmail.com">wayfarer9865@gmail.com</a>
       </div>
     </div>
   </footer>

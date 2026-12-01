@@ -3,57 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wayarc — 3D Travel Map Stories &amp; Photo Slides</title>
-  <meta name="description" content="Turn your travel photos into cinematic 3D map stories, interactive slideshows, and shareable travel route videos on iPhone, iPad, and Mac." />
+  <title>Wayarc — Travel Map Stories &amp; 3D Trip Routes</title>
+  <meta name="description" content="Turn your travel photos into 3D map stories, interactive slideshows, and crisp travel route videos on iPhone, iPad, and Mac." />
   <style>
 
     :root {
-      --bg: #070a14;
-      --bg-elevated: #0e1424;
-      --surface: rgba(255, 255, 255, 0.045);
-      --surface-hover: rgba(255, 255, 255, 0.075);
-      --border: rgba(255, 255, 255, 0.10);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #f5f7fb;
-      --muted: #94a3b8;
-      --blue: #247af5;
-      --indigo: #575cf5;
-      --violet: #8f4deb;
-      --emerald: #2ec785;
-      --amber: #ff8f2e;
-      --cyan: #24c2e0;
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --bg-card: #f5f5f7;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-subtle: rgba(0, 0, 0, 0.05);
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --subtle: #86868b;
+      --apple-blue: #0071e3;
+      --apple-blue-hover: #0077ed;
+      --route-flight: #247af5;
+      --route-train: #e67e22;
+      --route-car: #1ea86b;
+      --route-ferry: #0ea5c6;
+      --route-violet: #7c3aed;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
     body {
-      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(36, 122, 245, 0.20), transparent 65%),
-                  radial-gradient(ellipse 60% 40% at 80% 10%, rgba(143, 77, 235, 0.12), transparent 60%),
-                  var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
     a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
 
+    /* Apple.com translucent light sticky nav */
     .nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      background: rgba(7, 10, 20, 0.74);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -62,24 +71,31 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 700;
       font-size: 16px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      color: var(--ink);
     }
-    .brand-mark {
+    .brand-icon {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--blue), var(--indigo), var(--violet));
+      border-radius: 7px;
+      overflow: hidden;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 16px rgba(36, 122, 245, 0.35);
+      background: var(--ink);
+      flex-shrink: 0;
+    }
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
     .nav-links a {
@@ -91,86 +107,78 @@
       transition: color 0.15s ease, background 0.15s ease;
     }
     .nav-links a:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.045);
     }
     .nav-links a.active {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.11);
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.065);
+      font-weight: 600;
     }
 
     main { flex: 1; }
 
     .container {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 24px;
     }
     .prose-container {
-      max-width: 760px;
+      max-width: 740px;
       margin: 0 auto;
       padding: 64px 24px 96px;
     }
 
+    /* Apple-style buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
-      font-size: 14.5px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 500;
       letter-spacing: -0.01em;
-      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
     }
-    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.985); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--indigo), var(--violet));
+      background: var(--apple-blue);
       color: #ffffff;
-      box-shadow: 0 10px 30px rgba(36, 122, 245, 0.35);
     }
-    .btn-glass {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
+    .btn-primary:hover { background: var(--apple-blue-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--apple-blue);
+      border: 1px solid rgba(0, 113, 227, 0.35);
     }
-    .btn-glass:hover { background: var(--surface-hover); }
-
-    .glass-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .btn-secondary:hover {
+      background: rgba(0, 113, 227, 0.06);
+      border-color: var(--apple-blue);
     }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
+      display: inline-block;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #93c5fd;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(36, 122, 245, 0.14);
-      border: 1px solid rgba(56, 148, 255, 0.28);
-      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+      color: var(--apple-blue);
+      margin-bottom: 12px;
     }
 
+    /* Footer */
     footer {
+      background: var(--bg-soft);
       border-top: 1px solid var(--border);
-      margin-top: 64px;
-      padding: 28px 24px;
+      margin-top: 72px;
+      padding: 32px 24px;
       color: var(--muted);
       font-size: 13px;
     }
     .footer-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -180,11 +188,12 @@
     }
     .footer-links {
       display: flex;
-      gap: 18px;
+      gap: 20px;
       flex-wrap: wrap;
     }
-    .footer-links a:hover { color: var(--text); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
+    /* Legal & Support editorial typography */
     .page-header {
       margin-bottom: 36px;
       padding-bottom: 24px;
@@ -192,163 +201,273 @@
     }
     .page-header h1 {
       font-size: clamp(32px, 5vw, 44px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
       margin-bottom: 10px;
+      color: var(--ink);
     }
     .page-header p {
       color: var(--muted);
       font-size: 16px;
     }
-    .draft-notice {
-      background: rgba(255, 143, 46, 0.10);
-      border: 1px solid rgba(255, 143, 46, 0.30);
-      color: #fed7aa;
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 13.5px;
-      margin-bottom: 30px;
-    }
     .legal-section {
-      margin-bottom: 30px;
+      margin-bottom: 32px;
     }
     .legal-section h2 {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       margin-bottom: 10px;
-      color: var(--text);
+      color: var(--ink);
+    }
+    .legal-section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 18px 0 8px;
+      color: var(--ink);
     }
     .legal-section p, .legal-section li {
-      color: #cbd5e1;
-      font-size: 15px;
-      line-height: 1.72;
+      color: #424245;
+      font-size: 15.5px;
+      line-height: 1.7;
       margin-bottom: 10px;
     }
     .legal-section ul {
-      padding-left: 20px;
+      padding-left: 22px;
       margin-bottom: 12px;
     }
     .legal-section a {
-      color: #60a5fa;
+      color: var(--apple-blue);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
     @media (max-width: 640px) {
-      .nav-inner { padding: 12px 16px; }
+      .nav-inner { padding: 11px 16px; }
       .nav-links a { padding: 5px 9px; font-size: 13px; }
+      .container { padding: 0 18px; }
       .prose-container { padding: 44px 18px 72px; }
     }
 
     .hero {
       text-align: center;
-      padding: 88px 0 56px;
+      padding: 76px 0 40px;
     }
     .hero h1 {
-      font-size: clamp(38px, 6.5vw, 66px);
-      font-weight: 800;
+      font-size: clamp(36px, 6.2vw, 64px);
+      font-weight: 700;
       letter-spacing: -0.04em;
-      line-height: 1.04;
-      max-width: 820px;
+      line-height: 1.05;
+      max-width: 780px;
       margin: 0 auto 18px;
-      background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--ink);
     }
-    .hero p {
-      font-size: clamp(16px, 2.2vw, 20px);
+    .hero-sub {
+      font-size: clamp(17px, 2.2vw, 21px);
       color: var(--muted);
       max-width: 600px;
-      margin: 0 auto 32px;
-      line-height: 1.55;
+      margin: 0 auto 28px;
+      line-height: 1.48;
+      font-weight: 400;
     }
     .hero-actions {
       display: flex;
       justify-content: center;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 48px;
+      margin-bottom: 14px;
     }
-    .route-banner {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 28px 32px;
-      border-radius: 26px;
-      background: linear-gradient(180deg, rgba(21, 34, 61, 0.65), rgba(11, 16, 32, 0.85));
-      border: 1px solid var(--border);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
-    }
-    .route-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
+    .hero-platforms {
       font-size: 13px;
+      color: var(--subtle);
+      margin-bottom: 44px;
+    }
+
+    /* WebP Device Mockup Slot with graceful editorial fallback */
+    .mockup-slot {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-xl);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mockup-slot.hero-slot {
+      aspect-ratio: 16 / 9;
+      max-height: 580px;
+    }
+    .mockup-slot.card-slot {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+    }
+    .mockup-slot.wide-slot {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+    }
+    .mockup-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .mockup-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      gap: 8px;
       color: var(--muted);
     }
-    .route-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      font-size: 11.5px;
-      font-weight: 600;
+    .mockup-fallback.visible { display: flex; }
+    .mockup-fallback code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.055);
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
     }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      padding: 36px 0 24px;
+    .mockup-fallback span {
+      font-size: 13px;
+      color: var(--subtle);
     }
-    .feature-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 14px;
-      font-size: 18px;
+
+    /* Minimal multimodal transport strip */
+    .transport-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 44px 0 24px;
     }
-    .glass-card h3 {
-      font-size: 17px;
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .mode-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Section Headings */
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 48px auto 36px;
+    }
+    .section-head h2 {
+      font-size: clamp(28px, 4.2vw, 42px);
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .section-head p {
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    /* Apple Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .bento-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      border: 1px solid var(--border-subtle);
+    }
+    .bento-card.span-2 {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      align-items: center;
+      gap: 32px;
+    }
+    .bento-copy .tag {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--subtle);
       margin-bottom: 8px;
     }
-    .glass-card p {
+    .bento-copy h3 {
+      font-size: clamp(22px, 2.6vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .bento-copy p {
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    /* Privacy & Trust 3-up strip */
+    .trust-section {
+      margin-top: 64px;
+      padding: 44px 36px;
+      border-radius: var(--radius-xl);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 28px;
+    }
+    .trust-item h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+    .trust-item p {
       font-size: 14.5px;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.55;
     }
-    .cta-box {
-      margin-top: 40px;
-      text-align: center;
-      padding: 44px 24px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, rgba(36, 122, 245, 0.14), rgba(143, 77, 235, 0.14));
-      border: 1px solid rgba(147, 197, 253, 0.22);
-    }
-    .cta-box h2 {
-      font-size: clamp(24px, 4vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 10px;
-    }
-    .cta-box p {
-      color: var(--muted);
-      max-width: 480px;
-      margin: 0 auto 24px;
-      font-size: 15.5px;
+
+    @media (max-width: 820px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .bento-card.span-2 {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .trust-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero { padding: 52px 0 28px; }
+      .bento-card { padding: 24px; }
+      .trust-section { padding: 32px 22px; }
+      .mockup-slot.hero-slot { aspect-ratio: 4 / 3; }
     }
   </style>
 </head>
@@ -356,11 +475,14 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <span class="brand-icon">
+          <img src="assets/wayarc-icon.webp" alt="Wayarc" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <span style="display:none;line-height:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
   <path d="M4 17C7.5 9.5 11.5 13 14.5 8.5C16.5 5.5 18.5 6.5 20 4.5" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
   <circle cx="4" cy="17" r="2.2" fill="white"/>
   <circle cx="20" cy="4.5" r="2.4" fill="white"/>
 </svg></span>
+        </span>
         <span>Wayarc</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -375,81 +497,172 @@
   <main>
     <div class="container">
       <section class="hero">
-        <div class="eyebrow">iPhone · iPad · Mac</div>
+        <div class="eyebrow">Wayarc · Travel Map Stories</div>
         <h1>Turn your travel photos into 3D map stories.</h1>
-        <p>Wayarc reads GPS locations and dates from your camera roll to build animated multimodal routes, interactive slideshows, and crisp travel Reels in seconds.</p>
+        <p class="hero-sub">Drop in photos from your trip. Wayarc reads GPS and dates on your device to trace realistic routes, build interactive slideshows, and export crisp Reels.</p>
 
         <div class="hero-actions">
           <!-- Replace # with your live App Store URL once published -->
           <a href="#" class="btn btn-primary">Download on the App Store</a>
-          <a href="support.html" class="btn btn-glass">Get Support</a>
+          <a href="support.html" class="btn btn-secondary">Support &amp; FAQ</a>
         </div>
+        <div class="hero-platforms">Designed natively for iPhone, iPad, and Mac · Syncs with iCloud</div>
 
-        <div class="route-banner">
-          <div class="route-meta">
-            <strong style="color:#fff;font-size:14.5px;">My Europe Trip · 12 Stops · 11,765 km</strong>
-            <div class="route-pills">
-              <span class="pill" style="border-color:rgba(56,148,255,0.45);color:#93c5fd;">Flight</span>
-              <span class="pill" style="border-color:rgba(255,143,46,0.45);color:#fdba74;">Train</span>
-              <span class="pill" style="border-color:rgba(46,199,133,0.45);color:#6ee7b7;">Road Trip</span>
-              <span class="pill" style="border-color:rgba(36,194,224,0.45);color:#67e8f9;">Ferry</span>
+        <!-- Hero WebP Mockup Slot -->
+        <div class="mockup-slot hero-slot">
+          <img
+            src="assets/hero-devices.webp"
+            alt="Wayarc 3D travel map story on iPhone and Mac"
+            onerror="this.style.display='none';this.nextElementSibling.classList.add('visible');"
+          />
+          <div class="mockup-fallback">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="6" y="10" width="26" height="20" rx="4" stroke="#86868b" stroke-width="2"/>
+              <path d="M3 32h32" stroke="#86868b" stroke-width="2" stroke-linecap="round"/>
+              <rect x="31" y="16" width="11" height="22" rx="3" fill="#f5f5f7" stroke="#0071e3" stroke-width="2"/>
+            </svg>
+            <strong style="color:#1d1d1f;font-size:15px;">Hero Device Mockup</strong>
+            <code>assets/hero-devices.webp</code>
+            <span>Recommended: 2400 × 1350 px (16:9 WebP) showing iPhone &amp; Mac together</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="transport-strip" aria-label="Supported transport modes">
+        <span class="mode-pill"><span class="mode-dot" style="background:var(--route-flight);"></span>Flights</span>
+        <span class="mode-pill"><span class="mode-dot" style="background:var(--route-train);"></span>Trains</span>
+        <span class="mode-pill"><span class="mode-dot" style="background:var(--route-car);"></span>Road Trips</span>
+        <span class="mode-pill"><span class="mode-dot" style="background:var(--route-ferry);"></span>Ferries &amp; Sailing</span>
+        <span class="mode-pill"><span class="mode-dot" style="background:var(--route-violet);"></span>3D Photo Slides</span>
+      </div>
+
+      <div class="section-head">
+        <h2>Your entire journey, effortlessly mapped.</h2>
+        <p>Built with native Apple Maps, Liquid Glass design, and on-device video rendering.</p>
+      </div>
+
+      <section class="bento-grid" aria-label="App features">
+        <!-- Feature 1: Full-width split -->
+        <article class="bento-card span-2">
+          <div class="bento-copy">
+            <div class="tag">Instant Setup</div>
+            <h3>Auto-build journeys from your camera roll.</h3>
+            <p>Select photos from any trip and Wayarc automatically groups cities, orders stops chronologically, and detects flights, trains, ferries, and drives. Photos missing GPS? Place them on the map or attach them to any stop in one tap.</p>
+          </div>
+          <div class="mockup-slot wide-slot">
+            <img
+              src="assets/feature-photos.webp"
+              alt="Wayarc automatic photo import and journey review"
+              onerror="this.style.display='none';this.nextElementSibling.classList.add('visible');"
+            />
+            <div class="mockup-fallback">
+              <strong style="color:#1d1d1f;font-size:14px;">Photo Import Mockup</strong>
+              <code>assets/feature-photos.webp</code>
+              <span>Recommended: 1600 × 1000 px WebP</span>
             </div>
           </div>
-          <svg viewBox="0 0 720 110" width="100%" fill="none" aria-label="Animated travel route silhouette">
-            <defs>
-              <linearGradient id="arcGrad" x1="0" y1="0" x2="720" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#3894FF"/>
-                <stop offset="35%" stop-color="#FF8F2E"/>
-                <stop offset="68%" stop-color="#2EC785"/>
-                <stop offset="100%" stop-color="#8F4DEB"/>
-              </linearGradient>
-            </defs>
-            <path d="M26 78 C 110 18, 170 22, 236 62 S 375 94, 446 46 S 585 18, 694 42" stroke="url(#arcGrad)" stroke-width="10" stroke-linecap="round" opacity="0.22"/>
-            <path d="M26 78 C 110 18, 170 22, 236 62 S 375 94, 446 46 S 585 18, 694 42" stroke="url(#arcGrad)" stroke-width="3.2" stroke-linecap="round"/>
-            <circle cx="26" cy="78" r="6" fill="#3894FF" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="236" cy="62" r="6" fill="#FF8F2E" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="446" cy="46" r="6" fill="#2EC785" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="694" cy="42" r="6.5" fill="#8F4DEB" stroke="#ffffff" stroke-width="2"/>
-          </svg>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="bento-card">
+          <div class="bento-copy">
+            <div class="tag">Multimodal Routes</div>
+            <h3>Real roads, rail lines, and curved flight arcs.</h3>
+            <p>Fine-tune any leg with drag-and-drop waypoints, transfer hubs, custom colors, dashed styles, and line thickness on 3D Apple Maps.</p>
+          </div>
+          <div class="mockup-slot card-slot">
+            <img
+              src="assets/feature-routes.webp"
+              alt="Wayarc multimodal route editor on iPhone"
+              onerror="this.style.display='none';this.nextElementSibling.classList.add('visible');"
+            />
+            <div class="mockup-fallback">
+              <strong style="color:#1d1d1f;font-size:14px;">Route Editor Mockup</strong>
+              <code>assets/feature-routes.webp</code>
+              <span>Recommended: 1400 × 1050 px WebP</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="bento-card">
+          <div class="bento-copy">
+            <div class="tag">Share Anywhere</div>
+            <h3>Export crisp Reels, Stories, and HD videos.</h3>
+            <p>Render smooth 9:16 vertical, 1:1 square, or 16:9 widescreen MP4 animations with custom intro/outro route silhouettes and save straight to Photos.</p>
+          </div>
+          <div class="mockup-slot card-slot">
+            <img
+              src="assets/feature-reels.webp"
+              alt="Wayarc Video Export Studio for Reels and Stories"
+              onerror="this.style.display='none';this.nextElementSibling.classList.add('visible');"
+            />
+            <div class="mockup-fallback">
+              <strong style="color:#1d1d1f;font-size:14px;">Video Export Mockup</strong>
+              <code>assets/feature-reels.webp</code>
+              <span>Recommended: 1400 × 1050 px WebP</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 4: Full-width split -->
+        <article class="bento-card span-2">
+          <div class="mockup-slot wide-slot">
+            <img
+              src="assets/feature-mac-sync.webp"
+              alt="Wayarc live presentation on Mac synced with iPhone via iCloud"
+              onerror="this.style.display='none';this.nextElementSibling.classList.add('visible');"
+            />
+            <div class="mockup-fallback">
+              <strong style="color:#1d1d1f;font-size:14px;">Mac &amp; iCloud Sync Mockup</strong>
+              <code>assets/feature-mac-sync.webp</code>
+              <span>Recommended: 1600 × 1000 px WebP</span>
+            </div>
+          </div>
+          <div class="bento-copy">
+            <div class="tag">iPhone · iPad · Mac</div>
+            <h3>Present live on the big screen.</h3>
+            <p>Build a trip on iPhone on the flight home and present it smoothly on Mac or AirPlay to your TV — with Cinema Effects, fullscreen photo stages, and automatic iCloud sync.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="trust-section" aria-label="Privacy commitments">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px;">Privacy by Design</div>
+            <h2 style="font-size:clamp(24px,3.4vw,32px);font-weight:700;letter-spacing:-0.03em;">Your memories stay yours.</h2>
+          </div>
+          <a href="privacy.html" class="btn btn-secondary" style="padding:9px 18px;font-size:14px;">Read Privacy Policy</a>
         </div>
-      </section>
 
-      <section class="features-grid" aria-label="Key features">
-        <article class="glass-card">
-          <div class="feature-icon" style="background:rgba(56,148,255,0.16);color:#60a5fa;">📍</div>
-          <h3>Auto-Build From Photos</h3>
-          <p>Drop in trip photos and Wayarc automatically groups destinations, orders your timeline, and infers flights, trains, ferries, and drives.</p>
-        </article>
-
-        <article class="glass-card">
-          <div class="feature-icon" style="background:rgba(46,199,133,0.16);color:#34d399;">🗺️</div>
-          <h3>Realistic 3D Multimodal Routes</h3>
-          <p>Trace real highways, scenic rail corridors, coastal ferries, and curved great-circle flight arcs with customizable waypoints and colors.</p>
-        </article>
-
-        <article class="glass-card">
-          <div class="feature-icon" style="background:rgba(143,77,235,0.18);color:#c084fc;">🎬</div>
-          <h3>Live Slideshows &amp; HD Reels</h3>
-          <p>Present interactively on Mac, iPhone, or AirPlay to your TV — or export 9:16 Reels, 1:1 square, and 16:9 widescreen MP4 videos directly to Photos.</p>
-        </article>
-      </section>
-
-      <section class="cta-box">
-        <h2>Private by design. Synced via iCloud.</h2>
-        <p>Your travel photos and journeys stay on your devices and your personal iCloud account — never uploaded to third-party servers.</p>
-        <a href="privacy.html" class="btn btn-glass">Read Privacy Policy</a>
+        <div class="trust-grid">
+          <div class="trust-item">
+            <h3>100% On-Device Photos</h3>
+            <p>Photos, GPS coordinates, and video exports are processed directly on your iPhone, iPad, or Mac — never uploaded to Wayarc servers.</p>
+          </div>
+          <div class="trust-item">
+            <h3>Personal iCloud Sync</h3>
+            <p>Journeys sync privately through your own Apple iCloud Drive container so you stay in control across every Apple device.</p>
+          </div>
+          <div class="trust-item">
+            <h3>Zero Ad Tracking</h3>
+            <p>No account required, no third-party advertising SDKs, and no IDFA cross-app tracking.</p>
+          </div>
+        </div>
       </section>
     </div>
   </main>
 
   <footer>
     <div class="footer-inner">
-      <div>© 2026 Wayarc. Designed for iPhone, iPad &amp; Mac.</div>
+      <div>© 2026 David Korbel · Wayarc. Made for iPhone, iPad &amp; Mac.</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
+        <a href="index.html">Overview</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="eula.html">Terms (EULA)</a>
+        <a href="mailto:wayfarer9865@gmail.com">wayfarer9865@gmail.com</a>
       </div>
     </div>
   </footer>
