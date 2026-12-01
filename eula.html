@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use (EULA) — Wayarc</title>
+  <style>
+
+    :root {
+      --bg: #070a14;
+      --bg-elevated: #0e1424;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f7fb;
+      --muted: #94a3b8;
+      --blue: #247af5;
+      --indigo: #575cf5;
+      --violet: #8f4deb;
+      --emerald: #2ec785;
+      --amber: #ff8f2e;
+      --cyan: #24c2e0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(36, 122, 245, 0.20), transparent 65%),
+                  radial-gradient(ellipse 60% 40% at 80% 10%, rgba(143, 77, 235, 0.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      background: rgba(7, 10, 20, 0.74);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo), var(--violet));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 16px rgba(36, 122, 245, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    main { flex: 1; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .prose-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--indigo), var(--violet));
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(36, 122, 245, 0.35);
+    }
+    .btn-glass {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .btn-glass:hover { background: var(--surface-hover); }
+
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(36, 122, 245, 0.14);
+      border: 1px solid rgba(56, 148, 255, 0.28);
+      margin-bottom: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 64px;
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    .page-header {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header h1 {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .page-header p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .draft-notice {
+      background: rgba(255, 143, 46, 0.10);
+      border: 1px solid rgba(255, 143, 46, 0.30);
+      color: #fed7aa;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      margin-bottom: 30px;
+    }
+    .legal-section {
+      margin-bottom: 30px;
+    }
+    .legal-section h2 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .legal-section p, .legal-section li {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.72;
+      margin-bottom: 10px;
+    }
+    .legal-section ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+    .legal-section a {
+      color: #60a5fa;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner { padding: 12px 16px; }
+      .nav-links a { padding: 5px 9px; font-size: 13px; }
+      .prose-container { padding: 44px 18px 72px; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 17C7.5 9.5 11.5 13 14.5 8.5C16.5 5.5 18.5 6.5 20 4.5" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="4" cy="17" r="2.2" fill="white"/>
+  <circle cx="20" cy="4.5" r="2.4" fill="white"/>
+</svg></span>
+        <span>Wayarc</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="eula.html" class="active">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="prose-container">
+    <div class="page-header">
+      <div class="eyebrow">Legal</div>
+      <h1>Terms of Use (EULA)</h1>
+      <p>Effective Date: December 1, 2026 · Last Updated: December 1, 2026</p>
+    </div>
+
+    <div class="draft-notice">
+      <strong>Draft Placeholder Notice:</strong> Replace or customize this template with your finalized Terms of Use / End User License Agreement before public launch.
+    </div>
+
+    <section class="legal-section">
+      <h2>1. Acceptance of Terms</h2>
+      <p>By downloading or using Wayarc on iPhone, iPad, or Mac, you agree to these Terms of Use and Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Standard Licensed Application End User License Agreement (EULA)</a>.</p>
+    </section>
+
+    <section class="legal-section">
+      <h2>2. License Grant</h2>
+      <p>We grant you a limited, non-exclusive, non-transferable, revocable license to use Wayarc for personal, non-commercial travel storytelling and video creation on Apple-branded devices you own or control.</p>
+    </section>
+
+    <section class="legal-section">
+      <h2>3. Wayarc Pro Subscriptions &amp; Lifetime Unlock</h2>
+      <ul>
+        <li>Wayarc offers optional auto-renewable subscriptions (Monthly and Annual) and a one-time Lifetime unlock (“Wayarc Pro”).</li>
+        <li>Payment is charged to your Apple Account at confirmation of purchase.</li>
+        <li>Subscriptions renew automatically unless canceled at least 24 hours before the end of the current billing period.</li>
+        <li>You can manage or cancel your subscription anytime in your <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple Account Settings</a>.</li>
+        <li>Refund requests are handled directly by Apple in accordance with App Store policies.</li>
+      </ul>
+    </section>
+
+    <section class="legal-section">
+      <h2>4. User Content</h2>
+      <p>You retain full ownership of all photos, notes, itineraries, and exported videos you create with Wayarc. You are responsible for ensuring you have the rights to use any media you include in exported videos.</p>
+    </section>
+
+    <section class="legal-section">
+      <h2>5. Disclaimer &amp; Limitation of Liability</h2>
+      <p>Wayarc is provided “as is” without warranties of any kind. Map routes, distances, and transport estimates are for storytelling and visualization only and must not be used for real-time navigation or safety-critical decisions.</p>
+    </section>
+
+    <section class="legal-section">
+      <h2>6. Contact</h2>
+      <p>Questions regarding these Terms can be sent to <a href="mailto:support@wayarc.app">support@wayarc.app</a>, or see our <a href="privacy.html">Privacy Policy</a> and <a href="support.html">Support page</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Wayarc. Designed for iPhone, iPad &amp; Mac.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="eula.html">Terms (EULA)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

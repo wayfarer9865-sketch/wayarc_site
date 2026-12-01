@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wayarc — 3D Travel Map Stories &amp; Photo Slides</title>
+  <meta name="description" content="Turn your travel photos into cinematic 3D map stories, interactive slideshows, and shareable travel route videos on iPhone, iPad, and Mac." />
+  <style>
+
+    :root {
+      --bg: #070a14;
+      --bg-elevated: #0e1424;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f7fb;
+      --muted: #94a3b8;
+      --blue: #247af5;
+      --indigo: #575cf5;
+      --violet: #8f4deb;
+      --emerald: #2ec785;
+      --amber: #ff8f2e;
+      --cyan: #24c2e0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(36, 122, 245, 0.20), transparent 65%),
+                  radial-gradient(ellipse 60% 40% at 80% 10%, rgba(143, 77, 235, 0.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      background: rgba(7, 10, 20, 0.74);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo), var(--violet));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 16px rgba(36, 122, 245, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    main { flex: 1; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .prose-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--indigo), var(--violet));
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(36, 122, 245, 0.35);
+    }
+    .btn-glass {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .btn-glass:hover { background: var(--surface-hover); }
+
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(36, 122, 245, 0.14);
+      border: 1px solid rgba(56, 148, 255, 0.28);
+      margin-bottom: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 64px;
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    .page-header {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header h1 {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .page-header p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .draft-notice {
+      background: rgba(255, 143, 46, 0.10);
+      border: 1px solid rgba(255, 143, 46, 0.30);
+      color: #fed7aa;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      margin-bottom: 30px;
+    }
+    .legal-section {
+      margin-bottom: 30px;
+    }
+    .legal-section h2 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .legal-section p, .legal-section li {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.72;
+      margin-bottom: 10px;
+    }
+    .legal-section ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+    .legal-section a {
+      color: #60a5fa;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner { padding: 12px 16px; }
+      .nav-links a { padding: 5px 9px; font-size: 13px; }
+      .prose-container { padding: 44px 18px 72px; }
+    }
+
+    .hero {
+      text-align: center;
+      padding: 88px 0 56px;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 6.5vw, 66px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      max-width: 820px;
+      margin: 0 auto 18px;
+      background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.55;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .route-banner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 32px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(21, 34, 61, 0.65), rgba(11, 16, 32, 0.85));
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+    }
+    .route-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .route-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      padding: 36px 0 24px;
+    }
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+    .glass-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+    .glass-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .cta-box {
+      margin-top: 40px;
+      text-align: center;
+      padding: 44px 24px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(36, 122, 245, 0.14), rgba(143, 77, 235, 0.14));
+      border: 1px solid rgba(147, 197, 253, 0.22);
+    }
+    .cta-box h2 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    .cta-box p {
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 24px;
+      font-size: 15.5px;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <path d="M4 17C7.5 9.5 11.5 13 14.5 8.5C16.5 5.5 18.5 6.5 20 4.5" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="4" cy="17" r="2.2" fill="white"/>
+  <circle cx="20" cy="4.5" r="2.4" fill="white"/>
+</svg></span>
+        <span>Wayarc</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="active">Overview</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="eula.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div class="eyebrow">iPhone · iPad · Mac</div>
+        <h1>Turn your travel photos into 3D map stories.</h1>
+        <p>Wayarc reads GPS locations and dates from your camera roll to build animated multimodal routes, interactive slideshows, and crisp travel Reels in seconds.</p>
+
+        <div class="hero-actions">
+          <!-- Replace # with your live App Store URL once published -->
+          <a href="#" class="btn btn-primary">Download on the App Store</a>
+          <a href="support.html" class="btn btn-glass">Get Support</a>
+        </div>
+
+        <div class="route-banner">
+          <div class="route-meta">
+            <strong style="color:#fff;font-size:14.5px;">My Europe Trip · 12 Stops · 11,765 km</strong>
+            <div class="route-pills">
+              <span class="pill" style="border-color:rgba(56,148,255,0.45);color:#93c5fd;">Flight</span>
+              <span class="pill" style="border-color:rgba(255,143,46,0.45);color:#fdba74;">Train</span>
+              <span class="pill" style="border-color:rgba(46,199,133,0.45);color:#6ee7b7;">Road Trip</span>
+              <span class="pill" style="border-color:rgba(36,194,224,0.45);color:#67e8f9;">Ferry</span>
+            </div>
+          </div>
+          <svg viewBox="0 0 720 110" width="100%" fill="none" aria-label="Animated travel route silhouette">
+            <defs>
+              <linearGradient id="arcGrad" x1="0" y1="0" x2="720" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3894FF"/>
+                <stop offset="35%" stop-color="#FF8F2E"/>
+                <stop offset="68%" stop-color="#2EC785"/>
+                <stop offset="100%" stop-color="#8F4DEB"/>
+              </linearGradient>
+            </defs>
+            <path d="M26 78 C 110 18, 170 22, 236 62 S 375 94, 446 46 S 585 18, 694 42" stroke="url(#arcGrad)" stroke-width="10" stroke-linecap="round" opacity="0.22"/>
+            <path d="M26 78 C 110 18, 170 22, 236 62 S 375 94, 446 46 S 585 18, 694 42" stroke="url(#arcGrad)" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="26" cy="78" r="6" fill="#3894FF" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="236" cy="62" r="6" fill="#FF8F2E" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="446" cy="46" r="6" fill="#2EC785" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="694" cy="42" r="6.5" fill="#8F4DEB" stroke="#ffffff" stroke-width="2"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="features-grid" aria-label="Key features">
+        <article class="glass-card">
+          <div class="feature-icon" style="background:rgba(56,148,255,0.16);color:#60a5fa;">📍</div>
+          <h3>Auto-Build From Photos</h3>
+          <p>Drop in trip photos and Wayarc automatically groups destinations, orders your timeline, and infers flights, trains, ferries, and drives.</p>
+        </article>
+
+        <article class="glass-card">
+          <div class="feature-icon" style="background:rgba(46,199,133,0.16);color:#34d399;">🗺️</div>
+          <h3>Realistic 3D Multimodal Routes</h3>
+          <p>Trace real highways, scenic rail corridors, coastal ferries, and curved great-circle flight arcs with customizable waypoints and colors.</p>
+        </article>
+
+        <article class="glass-card">
+          <div class="feature-icon" style="background:rgba(143,77,235,0.18);color:#c084fc;">🎬</div>
+          <h3>Live Slideshows &amp; HD Reels</h3>
+          <p>Present interactively on Mac, iPhone, or AirPlay to your TV — or export 9:16 Reels, 1:1 square, and 16:9 widescreen MP4 videos directly to Photos.</p>
+        </article>
+      </section>
+
+      <section class="cta-box">
+        <h2>Private by design. Synced via iCloud.</h2>
+        <p>Your travel photos and journeys stay on your devices and your personal iCloud account — never uploaded to third-party servers.</p>
+        <a href="privacy.html" class="btn btn-glass">Read Privacy Policy</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Wayarc. Designed for iPhone, iPad &amp; Mac.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="eula.html">Terms (EULA)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
